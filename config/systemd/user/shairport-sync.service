@@ -3,7 +3,7 @@ Description=Shairport Sync - AirPlay Audio Receiver
 After=pipewire.service pipewire-pulse.service
 
 [Service]
-ExecStart=/usr/bin/shairport-sync -o pipewire -M
+ExecStart=/usr/bin/shairport-sync -o pipewire -M -g
 Restart=on-failure
 RestartSec=3
 

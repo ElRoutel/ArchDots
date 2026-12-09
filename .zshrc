@@ -77,6 +77,7 @@ alias net-on='sudo systemctl restart net-optimizer.service && echo "Optimizació
 alias net-off='sudo /usr/local/bin/net-optimizer.sh stop && sudo tc qdisc del dev enp2s0 root 2>/dev/null && echo "Optimización DESACTIVADA (Raw Speed Mode)"'
 alias net-stat='tc -s qdisc show dev ifb0'
 
+
 alias nsend='nvim --server /tmp/nvim-server --remote-silent'
 alias notison='ancs-linux "$(cat ~/.config/.secrets/phone-mac.txt)" & disown'  # MAC en ~/.config/.secrets (no se versiona)
 alias airplay-reload='sudo systemctl disable --now shairport-sync.service ; systemctl --user restart shairport-sync.service ; systemctl --user status shairport-sync.service'
