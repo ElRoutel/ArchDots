@@ -208,28 +208,48 @@ hl.config({
 hl.window_rule({ name = "opacity_1_0_8_186", match = { class = "^kitty$" }, opacity = "1 0.8" })
 hl.window_rule({ name = "opacity_0_88_0_82_187", match = { class = "^Alacritty$" }, opacity = "0.88 0.82" })
 hl.window_rule({ name = "opacity_0_7_0_75_190", match = { class = "^floating_kitty$" }, opacity = "0.7 0.75" })
+-- Terminal desplegable: 90% ancho x 35% alto, pegada arriba (SUPER+T)
 hl.window_rule({
-    name = "floating_kitty_float",
+    name = "floating_kitty",
     match = { class = "^floating_kitty$" },
     float = true,
-})
-hl.window_rule({
-    name = "floating_kitty_size",
-    match = { class = "^floating_kitty$" },
-    size = { "60%", "55%" },
-})
-hl.window_rule({
-    name = "floating_kitty_center",
-    match = { class = "^floating_kitty$" },
-    center = true,
-})
-hl.window_rule({
-    name = "floating_kitty_no_border",
-    match = { class = "^floating_kitty$" },
+    size = "monitor_w*0.9 monitor_h*0.35",
+    move = "monitor_w*0.05 40",
+    rounding = 16,
     border_size = 0,
+    -- kitty pide maximizar al abrir; sin esto ignora size/move
+    suppress_event = "maximize",
+})
+-- Pop-up de notificaciones del iPhone (iphone_notif_watch.py, lanzado por notison)
+hl.window_rule({
+    name = "iphone_notif",
+    match = { class = "^iphone_notif$" },
+    float = true,
+    pin = true,
+    no_initial_focus = true,
+    size = "460 170",
+    move = "monitor_w-480 50",
+    rounding = 16,
+    border_size = 0,
+    opacity = "0.85 0.85",
+    suppress_event = "maximize",
+})
+
+-- qbz = descargador del motor qobuz-dj (lo reinicia seguido): workspace especial propio, sin robar foco
+hl.window_rule({
+    name = "qbz_downloader",
+    match = { class = "^com\\.blitzfc\\.qbz$" },
+    workspace = "special:qbz silent",
+    no_initial_focus = true,
 })
 
 -- NAVEGADORES (PWAs)
+hl.window_rule({
+    name = "apple_music_special",
+    match = { class = "^brave-music\\.apple\\.com.*" },
+    workspace = "special:music silent",
+    no_initial_focus = true,
+})
 hl.window_rule({ name = "opacity_1_override_0_209", match = { class = "^brave-music\\\\.apple\\\\.com.*" }, opacity = "1 override 0.75 override" })
 hl.window_rule({ name = "opacity_1_override_0_216", match = { class = "^brave-music\\\\.youtube\\\\.com.*" }, opacity = "1 override 0.75 override" })
 hl.window_rule({ name = "opacity_1_override_0_223", match = { class = "^brave-play\\\\.qobuz\\\\.com.*" }, opacity = "1 override 0.75 override" })
@@ -378,11 +398,14 @@ hl.bind(mainMod .. " + " .. "A", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F", hl.dsp.exec_cmd("firefox"))
 -- bind = $mainMod SHIFT, B,       exec, brave
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "C", hl.dsp.exec_cmd("caido"))
+hl.bind(mainMod .. " + " .. "C", hl.dsp.exec_cmd("kitty --title 'Claude Code' --directory ~ /home/routel/.local/bin/claude"))
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "B", hl.dsp.exec_cmd("brave-origin-nightly --ozone-platform=wayland --enable-features=WaylandWindowDecorations"))
 --bind = $mainMod SHIFT, M, exec, brave --ozone-platform=wayland --enable-features=WaylandWindowDecorations --app="https://music.apple.com/"
 --bind = $mainMod SHIFT, W,exec,warp-terminal
 --bind = $mainMod SHIFT, M, exec, brave --ozone-platform=wayland --enable-features=WaylandWindowDecorations --app="https://music.youtube.com"
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.exec_cmd("brave --app=\"https://play.qobuz.com/\""))
+-- hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.exec_cmd("brave --app=\"https://play.qobuz.com/\""))
+-- Apple Music vive en special:music (la extensión MacLock la necesita abierta para la letra de ahora-suena)
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.exec_cmd("~/.local/bin/apple-music-pwa toggle"))
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "TAB", hl.dsp.exec_cmd("kitty --single-instance"))
 
 -- --- WAYLYRICS ---
@@ -410,6 +433,8 @@ hl.bind(mainMod .. " + " .. "Escape", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + " .. "M", hl.dsp.exec_cmd("~/.config/waybar/relaunch.sh"))
 hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "M", hl.dsp.workspace.toggle_special("music"))
 hl.workspace_rule({ workspace = "special:music", gaps_out = 0, gaps_in = 0 })
+-- qbz (descargador de qobuz-dj) vive en su propio special workspace
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "M", hl.dsp.workspace.toggle_special("qbz"))
 
 -- ── CLIPBOARD ────────────────────────────────────────────────────
 
@@ -424,7 +449,7 @@ hl.bind(mainMod .. " + " .. "F", hl.dsp.window.fullscreen({ mode = "fullscreen",
 hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + " .. "I", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + " .. "H", hl.dsp.exec_cmd("xdg-open \"https://www.google.com/?olud=\""))
-hl.bind(mainMod .. " + " .. "G", hl.dsp.exec_cmd("xdg-open \"https://gemini.google.com/app\""))
+hl.bind(mainMod .. " + " .. "G", hl.dsp.exec_cmd("xdg-open \"https://claude.ai/new\""))
 
 ------
 
@@ -551,4 +576,5 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/.local/bin/wall-autopause")  -- pausa el fondo animado si hay ventanas (~29 W menos)
     hl.exec_cmd("qs -c MacShell")  -- solo Centro de control (barra, Dock y notificaciones apagados)
     hl.exec_cmd("hyprpm reload")
+    hl.exec_cmd("~/.local/bin/apple-music-pwa")  -- Apple Music web oculto en special:music (letra de Apple para la TV)
 end)

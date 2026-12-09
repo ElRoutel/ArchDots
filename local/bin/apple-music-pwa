@@ -1,0 +1,12 @@
+#!/bin/sh
+# Apple Music web (PWA de Brave) en special:music. La extensión MacLock necesita esta página abierta
+# para pedir la letra de Apple (ahora-suena). Sin argumento: abre si no existe (autoarranque, sin foco).
+# "toggle": además muestra/oculta special:music (Super+Shift+M).
+CLASE='brave-music.apple.com'
+if ! hyprctl clients | grep -q "class: $CLASE"; then
+    setsid -f brave --app="https://music.apple.com/" >/dev/null 2>&1
+    [ "$1" = toggle ] || exit 0
+    for i in $(seq 40); do hyprctl clients | grep -q "class: $CLASE" && break; sleep 0.25; done
+fi
+[ "$1" = toggle ] && hyprctl dispatch 'hl.dsp.workspace.toggle_special("music")' >/dev/null
+exit 0
