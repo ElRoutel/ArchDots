@@ -1,0 +1,35 @@
+# Servicios LOCALES: solo tienen sentido en el desktop / red de casa.
+# Varios viven en otros repos (~/Projects/...): si no están, se avisa y se saltan.
+
+# ── Sistema: hardware de la torre ────────────────────────────────
+system nvidia-suspend.service
+system nvidia-resume.service
+system nvidia-hibernate.service
+system cpupower.service
+system irqbalance.service
+system lm_sensors.service
+system logid.service            # ratón Logitech (logiops)
+# system coolercontrold.service   # instalado pero hoy lo tienes apagado
+
+# ── Sistema: servidor de casa ────────────────────────────────────
+system sshd.service             # la laptop entra al desktop, no al revés
+system fail2ban.service
+system mariadb.service
+system docker.service
+system ollama.service
+system tor.service
+system presencia-dns.service    # dnsmasq del monitor de presencia (Wi-Fi de casa)
+system nqptp.service            # reloj de AirPlay 2
+system waydroid-container.service
+system proton.VPN.service
+
+# ── Usuario: casa / sala / TV ────────────────────────────────────
+user ddcci-uleds-bridge.service   # brillo DDC/CI del monitor externo
+# user shairport-sync.service   # reemplazado por ahora-airplay-sala (mismo nombre AirPlay, chocarían)
+user ahora-suena.service          # ~/Projects/ahora-suena (now-playing-tv)
+user ahora-airplay-sala.service
+user ahora-av-bridge.service
+user ahora-sala-tunnel.service
+user caddy-local.service          # ~/Projects/qobuz-dj/net
+user qdj-cert.timer
+user presencia.service            # ~/Projects/presencia (¡sin git!)

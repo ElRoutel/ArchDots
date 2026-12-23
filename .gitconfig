@@ -1,3 +1,16 @@
 [user]
 	name = ElRoutel
 	email = 91863297+ElRoutel@users.noreply.github.com
+	signingkey = 9DC98E385CD935E38DD28B8E5F378998FD3FC460
+[commit]
+	gpgsign = true
+[gpg]
+	program = gpg
+[http]
+	userAgent = "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

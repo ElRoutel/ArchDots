@@ -79,7 +79,106 @@ alias net-stat='tc -s qdisc show dev ifb0'
 
 
 alias nsend='nvim --server /tmp/nvim-server --remote-silent'
-alias notison='ancs-linux "$(cat ~/.config/.secrets/phone-mac.txt)" & disown'  # MAC en ~/.config/.secrets (no se versiona)
+# Notificaciones del iPhone vía ANCS (MAC por defecto en ~/.config/.secrets/phone-mac.txt, no se versiona)
+unalias notison 2>/dev/null
+notison() {
+    local secrets_dir="$HOME/.config/.secrets"
+    local default_file="$secrets_dir/phone-mac.txt"
+    local mac_re='^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$'
+    local mac="" mode line d info f
+
+    case "${1:-}" in
+        -h|--help)
+            command cat <<'EOF'
+Uso: notison [MAC | nombre | set MAC | list | off]
+  (sin args)   Usa el iPhone conectado por Bluetooth o ~/.config/.secrets/phone-mac.txt
+  MAC          Conecta ancs-linux a esa MAC (ej. AA:BB:CC:DD:EE:FF)
+  nombre       Busca ~/.config/.secrets/phone-mac-<nombre>.txt o dispositivo emparejado
+  set MAC      Guarda MAC en ~/.config/.secrets/phone-mac.txt y lanza notison
+  list         Muestra MACs guardadas y dispositivos Bluetooth emparejados/conectados
+  off          Detiene ancs-linux e iphone_notif_watch.py
+EOF
+            return 0
+            ;;
+        off|stop)
+            pkill -f '/iphone_notif_watch\.py' 2>/dev/null
+            pkill -x ancs-linux 2>/dev/null
+            echo "Notificaciones de iPhone detenidas."
+            return 0
+            ;;
+        list|-l|--list)
+            echo "Por defecto ($default_file):"
+            [[ -f "$default_file" ]] && echo "  ${$(<"$default_file")//[[:space:]]/}" || echo "  (no existe)"
+            for f in "$secrets_dir"/phone-mac-*.txt(N); do
+                echo "Perfil ${${f##*/phone-mac-}%.txt}: ${$(<"$f")//[[:space:]]/}"
+            done
+            echo "Bluetooth emparejados:"
+            bluetoothctl devices Paired 2>/dev/null || true
+            echo "Bluetooth conectados:"
+            bluetoothctl devices Connected 2>/dev/null || true
+            return 0
+            ;;
+        set|save|--save)
+            mac="${2:-}"
+            if [[ ! "$mac" =~ $mac_re ]]; then
+                echo "Uso: notison set AA:BB:CC:DD:EE:FF" >&2
+                return 1
+            fi
+            mac="${mac:u}"
+            mkdir -p "$secrets_dir" && chmod 700 "$secrets_dir"
+            print -r -- "$mac" >| "$default_file" && chmod 600 "$default_file"
+            echo "MAC guardada en $default_file: $mac"
+            ;;
+        "")
+            for mode in Connected Paired; do
+                while IFS= read -r line; do
+                    d=${line#Device }
+                    d=${d%% *}
+                    [[ "$d" =~ $mac_re ]] || continue
+                    info=$(bluetoothctl info "$d" 2>/dev/null)
+                    if [[ "$info" == *"7905f431-b5ce-4e99-a40f-4b1e122d00d0"* ]] || \
+                       ([[ "$info" == *"Icon: phone"* ]] && [[ "$info" == *"bluetooth:v004C"* ]]); then
+                        mac="$d"
+                        break 2
+                    fi
+                done < <(bluetoothctl devices "$mode" 2>/dev/null)
+                if [[ "$mode" == Connected && -f "$default_file" ]]; then
+                    mac="${$(<"$default_file")//[[:space:]]/}"
+                    [[ -n "$mac" ]] && break
+                fi
+            done
+            ;;
+        *)
+            if [[ "$1" =~ $mac_re ]]; then
+                mac="${1:u}"
+            elif [[ -f "$secrets_dir/phone-mac-${1}.txt" ]]; then
+                mac="${$(<"$secrets_dir/phone-mac-${1}.txt")//[[:space:]]/}"
+            else
+                while IFS= read -r line; do
+                    if [[ "${line:l}" == *"${1:l}"* ]]; then
+                        d=${line#Device }
+                        mac=${d%% *}
+                        break
+                    fi
+                done < <(bluetoothctl devices Paired 2>/dev/null)
+            fi
+            ;;
+    esac
+
+    if [[ ! "$mac" =~ $mac_re ]]; then
+        echo "No se encontró una MAC válida de iPhone." >&2
+        echo "Usa 'notison list' o 'notison <MAC>' (o 'notison set <MAC>')." >&2
+        return 1
+    fi
+
+    mkdir -p ~/.cache
+    pkill -f '/iphone_notif_watch\.py' 2>/dev/null
+    pkill -x ancs-linux 2>/dev/null
+    ancs-linux "$mac" >|~/.cache/ancs-linux.log 2>&1 & disown
+    ~/.local/bin/iphone_notif_watch.py ~/.cache/ancs-linux.log &>/dev/null & disown
+    echo "notison activo -> $mac (log: ~/.cache/ancs-linux.log)"
+}
+alias pop='kpopup'  # pop [-a origen] [-t seg] "titulo" "mensaje"  — pop-up kitty flotante
 alias airplay-reload='sudo systemctl disable --now shairport-sync.service ; systemctl --user restart shairport-sync.service ; systemctl --user status shairport-sync.service'
 # Arregla la cadena AirPlay -> MPRIS -> Waybar (título no aparece en la barra)
 alias airplay-fix='~/.local/bin/fix-airplay.sh'
@@ -268,3 +367,15 @@ export PATH="/home/routel/.local/bin:$PATH"
 
 
 
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#    Comandos reales en shells NO interactivos (scripts, herramientas, Claude Code)
+#    Estos alias tapan binarios del sistema. En modo interactivo se quedan como los
+#    pusiste; fuera de él se quitan para que el nombre sea el programa real:
+#      cat→bat  ls→lsd  install→paru -S  gc/gm/gs→git  (gm=GraphicsMagick, gs=Ghostscript)
+# ═══════════════════════════════════════════════════════════════════════════════
+if [[ ! -o interactive ]]; then
+  for _a in cat ls install gc gm gs; do unalias "$_a" 2>/dev/null; done
+  unset _a
+fi
+alias trackpad='~/go/bin/remote-touchpad'

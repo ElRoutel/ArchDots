@@ -1,0 +1,14 @@
+[soe][Limiter#0]
+attack=0.25
+dithering=8
+inputGain=-0.5
+oversampling=22
+release=0.25
+
+[soe][Limiter#1]
+attack=0.25
+lookahead=0.1
+release=0.25
+sidechainInputDevice=alsa_output.pci-0000_00_1f.3.analog-stereo
+sidechainPreamp=-5
+sidechainType=1

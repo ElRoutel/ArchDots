@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Pop-up kitty flotante (regla "iphone_notif" en hyprland.lua: arriba-derecha, pin, sin robar foco).
+# Uso: kpopup [-a ORIGEN] [-t SEGUNDOS] TITULO [MENSAJE...]
+#      algo | kpopup -a build "Terminó"      (mensaje desde stdin si no se pasa)
+# Ej:  sleep 600; kpopup -a Timer "Pizza" "Saca la pizza del horno"
+set -euo pipefail
+
+if [ "${1:-}" = "--render" ]; then          # modo interno: dibuja dentro de kitty
+    printf '\e[?25l'
+    printf '\n  \e[1;36m %s\e[0m  \e[2m%s\e[0m\n\n' "$NOTIF_APP" "$(date +%H:%M)"
+    [ -n "$NOTIF_TITLE" ] && printf '  \e[1m%s\e[0m\n' "$NOTIF_TITLE"
+    [ -n "${NOTIF_SUB:-}" ] && printf '  %s\n' "$NOTIF_SUB"
+    [ -n "$NOTIF_MSG" ] && printf '%s\n' "$NOTIF_MSG" | fold -s -w 52 | head -n 4 | sed 's/^/  /'
+    printf '\n  \e[2m(cualquier tecla para cerrar)\e[0m'
+    read -rsn1 -t "${NOTIF_TIMEOUT:-20}" || true
+    exit 0
+fi
+
+app="Aviso" timeout=20
+while getopts "a:t:h" o; do
+    case $o in
+        a) app=$OPTARG ;;
+        t) timeout=$OPTARG ;;
+        *) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    esac
+done
+shift $((OPTIND - 1))
+title=${1:-}
+shift || true
+msg="$*"
+if [ -z "$msg" ] && [ ! -t 0 ]; then msg=$(cat); fi
+[ -z "$title" ] && [ -z "$msg" ] && { echo "uso: kpopup [-a ORIGEN] [-t SEG] TITULO [MENSAJE]" >&2; exit 1; }
+
+NOTIF_APP=$app NOTIF_TITLE=$title NOTIF_MSG=$msg NOTIF_TIMEOUT=$timeout \
+    setsid -f kitty --class iphone_notif --title kpopup "$0" --render >/dev/null 2>&1

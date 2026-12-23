@@ -1,0 +1,20 @@
+# Paquetes SOLO de la laptop (ThinkPad). Lo que depende del hardware exacto
+# (thermald, throttled, fprintd, snapper) lo decide laptop-setup.sh.
+
+# Kernel de respaldo: si un zen nuevo rompe Wi-Fi o suspensión, arrancas con este
+linux-lts linux-lts-headers
+
+# Sistema de archivos recomendado para la laptop (snapshots con snapper)
+btrfs-progs
+
+# Energía (TLP reemplaza a power-profiles-daemon y auto-cpufreq: no instalar juntos)
+tlp tlp-rdw powertop acpi
+
+# Audio/firmware de laptops Intel recientes (sin esto, a veces no hay sonido ni micrófono)
+sof-firmware alsa-ucm-conf
+
+# Thunderbolt / docks USB-C, firmware vía LVFS (Lenovo publica BIOS ahí)
+bolt
+
+# Utilidades de laptop
+iio-sensor-proxy

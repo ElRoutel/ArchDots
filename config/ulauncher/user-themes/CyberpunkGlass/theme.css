@@ -1,0 +1,92 @@
+@import url('file:///home/routel/.cache/wal/colors-waybar.css');
+
+@define-color mauve    @color9;
+@define-color red      @color9;
+@define-color lavender @color7;
+@define-color text     @color7;
+
+* {
+    font-family: 'CodeNewRoman Nerd Font Mono', monospace;
+    font-size: 16px;
+    outline: none;
+    border: none;
+    text-shadow: none;
+}
+
+/* Contenedor principal: parecido al window de wofi */
+.app {
+    padding: 10px;
+    border-radius: 17px;
+    background-color: alpha(@background, 0.51);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Opcional: limpiar fondos internos de GTK para que no manchen */
+.app * {
+    background-color: transparent;
+    border: none;
+}
+
+/* Barra de búsqueda: clon del #input de wofi */
+.input {
+    margin: 18px 20px 18px 20px; /* top right bottom left */
+    padding: 12.34px;
+    border: none;
+    outline: none;
+    color: @text;
+    box-shadow: 1px 1px 5px rgba(0,0,0,.5);
+    border-radius: 10px;
+    background-color: alpha(@background, 1);
+}
+
+.input input {
+    color: @text;
+    background-color: transparent;
+    border: none;
+}
+
+/* Caja de resultado: clon de #entry */
+.result-box {
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+.result-box.selected {
+    box-shadow: 1px 1px 5px rgba(255,255,255, 0.53);
+    border-radius: 10px;
+    background-color: transparent;
+}
+
+/* Títulos/textos como #text de wofi */
+.result-title {
+    color: @text;
+    font-weight: bold;
+}
+
+.result-subtitle {
+    color: @lavender;
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+.result-box.selected .result-title {
+    color: @lavender;
+}
+
+.result-box.selected .result-subtitle {
+    color: @mauve;
+}
+
+/* Iconos, lo más neutro posible */
+.result-icon {
+    padding-right: 10px;
+}
+
+.result-icon image {
+    min-width: 16px;
+    min-height: 16px;
+}
+

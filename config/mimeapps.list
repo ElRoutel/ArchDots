@@ -1,0 +1,18 @@
+[Default Applications]
+text/html=brave-origin-nightly.desktop
+x-scheme-handler/http=brave-origin-nightly.desktop
+x-scheme-handler/https=brave-origin-nightly.desktop
+x-scheme-handler/about=brave-origin-nightly.desktop
+x-scheme-handler/unknown=brave-origin-nightly.desktop
+text/plain=nvim-kitty.desktop
+text/markdown=nvim-kitty.desktop
+application/x-conf=nvim-kitty.desktop
+text/x-config=nvim-kitty.desktop
+application/x-shellscript=nvim-kitty.desktop
+inode/directory=org.kde.dolphin.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/claude=com.anthropic.Claude.desktop
+
+[Added Associations]
+text/html=com.google.Chrome.desktop;
+application/json=nvim-kitty.desktop;

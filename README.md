@@ -1,6 +1,15 @@
 # ArchDots
 
-Dotfiles de mi escritorio Arch Linux + Hyprland (config en Lua), NVIDIA, 1920x1080@240 Hz.
+Dotfiles de Arch Linux + Hyprland (config en Lua) para dos máquinas: el **desktop**
+(NVIDIA, 1920x1080@240 Hz) y la **ThinkPad**. Lo propio de cada una se elige por perfil.
+
+```bash
+./install.sh check      # verificador: qué falta en esta máquina (no cambia nada)
+./install.sh            # instala lo que falte y enlaza todo
+sudo ./laptop-setup.sh  # solo laptop: energía, batería, tapa, hibernación, huella...
+```
+
+Guía completa de migración y estructura por perfil: **[MIGRACION.md](MIGRACION.md)**.
 
 ## Repos relacionados
 
@@ -18,7 +27,7 @@ Partes del sistema que viven en su propio repo:
 
 | Ruta en el repo | Va en | Contenido |
 | :--- | :--- | :--- |
-| `config/hypr/` | `~/.config/hypr/` | `hyprland.lua` (config activa), `hypridle.conf`, `hyprlock.conf`, `scripts/`, `shaders/`. `hyprland.conf`/`hyprland2.conf` son la config vieja pre-Lua |
+| `config/hypr/` | `~/.config/hypr/` | `hyprland.lua` (config activa, común), `hosts/desktop.lua` y `hosts/laptop.lua` (lo de cada máquina), `hypridle-laptop.conf`, `hypridle.conf`, `hyprlock.conf`, `scripts/`, `shaders/`. `hyprland.conf`/`hyprland2.conf` son la config vieja pre-Lua |
 | `config/kitty/` | `~/.config/kitty/` | Terminal y temas |
 | `config/waybar/` | `~/.config/waybar/` | Barra (todo definido en `config.jsonc` + `style.css`) |
 | `config/swaync/` | `~/.config/swaync/` | Notificaciones y centro de control (tema `tidol-glass`) |

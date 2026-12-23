@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  LSD COLOR CONFIGURATION (TOKYO NIGHT STYLE)
+# ═══════════════════════════════════════════════════════════════════════════════
+# This theme uses base ANSI color names. Because Kitty is configured with Tokyo Night,
+# these names will automatically map to the gorgeous Tokyo Night color palette.
+
+user: cyan          # Tokyo Night Turquoise (#7dcfff)
+group: grey         # Tokyo Night Soft Grey (#a9b1d6)
+
+permission:
+  read: green       # Tokyo Night Mint Green (#9ece6a)
+  write: yellow     # Tokyo Night Warm Yellow (#e0af68)
+  exec: red         # Tokyo Night Vibrant Red (#f7768e)
+  exec-sticky: magenta # Tokyo Night Lavender (#bb9af7)
+  no-access: dark_grey # Tokyo Night Muted Grey (#414868)
+  octal: magenta    # Tokyo Night Lavender (#bb9af7)
+  acl: cyan         # Tokyo Night Turquoise (#7dcfff)
+  context: blue     # Tokyo Night Soft Blue (#7aa2f7)
+
+date:
+  hour-old: green   # Files modified within an hour pop in Green
+  day-old: blue     # Files modified within a day are colored in Blue
+  older: dark_grey  # Older files are dimmed in Dark Grey
+
+size:
+  none: dark_grey   # Empty sizes are dimmed
+  small: grey       # Small files in Soft Grey
+  medium: yellow    # Medium files in Warm Yellow
+  large: red        # Large files highlighted in Red
+
+inode:
+  valid: cyan       # Valid inodes
+  invalid: red      # Invalid/broken inodes
+
+links:
+  valid: cyan       # Valid symlinks
+  invalid: red      # Broken symlinks
+
+tree-edge: dark_grey # Directory tree connectors are muted

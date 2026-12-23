@@ -1,0 +1,6 @@
+[soe][Convolver#0]
+bypass=true
+kernelName=VP_N5-ITEgen_InEar
+targetSofaAzimuth=14
+targetSofaElevation=-8
+wet=0.07

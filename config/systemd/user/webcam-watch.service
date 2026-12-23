@@ -1,0 +1,10 @@
+[Unit]
+Description=Registro de accesos a la webcam (/dev/video*)
+
+[Service]
+ExecStart=%h/.local/bin/webcam-watch
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,31 @@
+# Paquetes SOLO del desktop (RTX 2080, monitor DDC/CI, servidor de casa).
+# Si quieres algo de aquí también en la laptop, muévelo a common.txt.
+
+# ── NVIDIA ───────────────────────────────────────────────────────
+nvidia-open-dkms nvidia-utils nvidia-settings lib32-nvidia-utils opencl-nvidia
+libva-nvidia-driver egl-wayland cuda cudnn
+
+# ── Hardware de esta torre ───────────────────────────────────────
+coolercontrol ddcutil ddcci-driver-linux-dkms-git i2c-tools rtw88-dkms-git
+lm_sensors logiops piper intel-undervolt cpupower auto-cpufreq irqbalance
+grub os-prober linux-enable-ir-emitter howdy-git argyllcms colord
+
+# ── IA local (GPU) ───────────────────────────────────────────────
+ollama-cuda13-bin piper-tts-bin
+
+# ── Juegos ───────────────────────────────────────────────────────
+steam gamemode lib32-gamemode gamescope prismlauncher glmark2 mesa-utils
+
+# ── Audio profesional / AirPlay / casa ───────────────────────────
+bitwig-studio carla guitarix jack2 qpwgraph swh-plugins airwindows-lv2 tap-plugins
+shairport-sync-git nqptp-git uxplay upmpdcli pa-dlna wsdd gupnp-tools samba
+
+# ── Servidor / nodo ──────────────────────────────────────────────
+bitcoin-daemon bitcoin-qt xmrig waydroid waydroid-script-git libgbinder libglibutil
+tftp-hpa lego
+
+# ── LaTeX idiomas extra (pesado, ~2 GB) ──────────────────────────
+texlive-langarabic texlive-langchinese texlive-langcjk texlive-langcyrillic
+texlive-langczechslovak texlive-langeuropean texlive-langfrench texlive-langgerman
+texlive-langgreek texlive-langitalian texlive-langjapanese texlive-langkorean
+texlive-langother texlive-langpolish texlive-langportuguese

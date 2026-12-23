@@ -17,34 +17,36 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 -- HARDWARE
 -- =================================================================
 
-hl.monitor({
-    output   = "DP-3",
-    mode     = "1920x1080@240",
-    position = "0x0",
-    scale    = 1,
-})
+-- Lo específico de cada máquina (monitor, GPU, touchpad, energía) vive en
+-- hosts/<perfil>.lua. El perfil sale de ~/.config/archdots/profile, que
+-- escribe install.sh; si no existe: "laptop" si hay batería, si no "desktop".
+local function archdots_profile()
+    local f = io.open(os.getenv("HOME") .. "/.config/archdots/profile", "r")
+    if f then
+        local p = f:read("l"); f:close()
+        if p == "desktop" or p == "laptop" then return p end
+    end
+    for _, bat in ipairs({ "BAT0", "BAT1" }) do
+        local b = io.open("/sys/class/power_supply/" .. bat .. "/present", "r")
+        if b then b:close(); return "laptop" end
+    end
+    return "desktop"
+end
+PROFILE = archdots_profile()
 
--- ── NVIDIA ───────────────────────────────────────────────────────
+local ok, err = pcall(require, "hosts." .. PROFILE)
+if not ok then
+    -- Si el archivo del host falla, arrancar igual con un monitor genérico
+    hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+    hl.notification.create({ text = "hosts/" .. PROFILE .. ".lua: " .. tostring(err), timeout = 15000 })
+end
 
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("NVD_BACKEND", "direct")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 -- ── ELECTRON / JAVA ───────────────────────────────────────────────
 
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 hl.env("AWT_TOOLKIT", "MToolkit")
-
-hl.config({
-    cursor = {
-        -- Los cursores por hardware se probaron en el driver open 610 y dan
-        -- corrupcion (el cursor se ve como puntos sueltos y desaparece), asi
-        -- que se queda en software. Cuesta un repaint completo por movimiento
-        -- del raton, pero es la unica ruta que se ve bien aqui.
-        no_hardware_cursors = true,
-    },
-})
 
 hl.config({
     input = {
@@ -83,25 +85,6 @@ hl.config({
         vrr = 2,
         -- si el bloqueo (MacLock) se cae, otro puede retomarlo en vez de dejar la pantalla en un solo color
         allow_session_lock_restore = true,
-    },
-})
-
-hl.config({
-    render = {
-        -- Planificacion de frames que evita frames perdidos; pensada justo
-        -- para refrescos altos, donde el margen por frame es de 3.85 ms.
-        new_render_scheduling = true,
-        -- No cambiar el monitor a HDR al poner video en fullscreen: el GS25F2A
-        -- sobresatura y el driver NVIDIA da "Flip event timeout" y saca de fullscreen.
-        cm_auto_hdr = 0,
-    },
-})
-
-hl.config({
-    opengl = {
-        -- Workaround para drivers NVIDIA antiguos. En el open 610 solo anade
-        -- sincronizacion extra y stutter.
-        nvidia_anti_flicker = false,
     },
 })
 
@@ -436,6 +419,8 @@ hl.workspace_rule({ workspace = "special:music", gaps_out = 0, gaps_in = 0 })
 -- qbz (descargador de qobuz-dj) vive en su propio special workspace
 hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "M", hl.dsp.workspace.toggle_special("qbz"))
 
+hl.bind(mainMod .. " + " .. "R", hl.dsp.exec_cmd("kitty --title remote-touchpad ~/go/bin/remote-touchpad"))
+
 -- ── CLIPBOARD ────────────────────────────────────────────────────
 
 hl.bind(mainMod .. " + " .. "V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
@@ -455,16 +440,6 @@ hl.bind(mainMod .. " + " .. "G", hl.dsp.exec_cmd("xdg-open \"https://claude.ai/n
 
 hl.bind("SUPER + Tab", function() hl.plugin.hyprexpo.expo("toggle") end)
 
-hl.config({
-    plugin = {
-        hyprexpo = {
-            columns = 3,
-            
-            bg_col = 0x99000000, -- Changed from string to a hex integer
-            workspace_method = "center current",
-        },
-    },
-})
 
 
 hl.bind(mainMod .. " + " .. "Backspace", hl.dsp.exec_cmd("wlogout"))
@@ -567,7 +542,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
     hl.exec_cmd("nm-applet --indicator")
     -- hl.exec_cmd("~/.config/hypr/scripts/MediaCtrl.sh daemon")  -- era para hyprlock; MacLock lee MPRIS directo
-    hl.exec_cmd("hypridle")
+    -- hypridle según el perfil: el de laptop bloquea y suspende solo
+    hl.exec_cmd("hypridle -c " .. os.getenv("HOME") .. "/.config/hypr/" .. (PROFILE == "laptop" and "hypridle-laptop.conf" or "hypridle.conf"))
     hl.exec_cmd("playerctld daemon")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch sh -c 'head -c 5242880 | cliphist store'")

@@ -1,0 +1,14 @@
+{
+    "manifest_version": "1",
+    "name": "CyberpunkGlass",
+    "display_name": "Wofi Style Adaptation",
+    "description": "Adaptacion de tu config de Wofi con Pywal",
+    "author": "Routel",
+    "version": "1.0",
+    "css_file": "theme.css",
+    "css_file_gtk_3.20+": "theme.css",
+    "matched_text_hl_colors": {
+        "when_selected": "#ffffff",
+        "when_not_selected": "#ff5555"
+    }
+}

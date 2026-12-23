@@ -1,0 +1,32 @@
+{
+    "9147e71d-62ef-49ef-bb63-5ba766efd0ef": {
+        "id": "9147e71d-62ef-49ef-bb63-5ba766efd0ef",
+        "name": "Google Search",
+        "keyword": "g",
+        "cmd": "https://google.com/search?q=%s",
+        "icon": "/usr/share/ulauncher/media/google-search-icon.png",
+        "is_default_search": true,
+        "run_without_argument": false,
+        "added": 1770183593.0834332
+    },
+    "2d8e1749-5189-4dd1-9317-ef1abecb6f2a": {
+        "id": "2d8e1749-5189-4dd1-9317-ef1abecb6f2a",
+        "name": "Stack Overflow",
+        "keyword": "so",
+        "cmd": "https://stackoverflow.com/search?q=%s",
+        "icon": "/usr/share/ulauncher/media/stackoverflow-icon.svg",
+        "is_default_search": true,
+        "run_without_argument": false,
+        "added": 1770183593.083545
+    },
+    "8de6b105-57b5-4969-b219-caf93d10054b": {
+        "id": "8de6b105-57b5-4969-b219-caf93d10054b",
+        "name": "Wikipedia",
+        "keyword": "wiki",
+        "cmd": "https://en.wikipedia.org/wiki/%s",
+        "icon": "/usr/share/ulauncher/media/wikipedia-icon.png",
+        "is_default_search": true,
+        "run_without_argument": false,
+        "added": 1770183593.0835876
+    }
+}

@@ -1,0 +1,19 @@
+# Repos externos que forman parte del sistema.
+# Formato:  perfil | destino | url | comando post-clonado (dentro del repo, opcional)
+# perfil: common, desktop o laptop.  Los privados necesitan tu llave SSH ya restaurada.
+# install.sh los clona (o hace pull --ff-only si ya están) ANTES de enlazar ArchDots,
+# porque gradfetch toca ~/.config/fastfetch y ArchDots luego pone su config.jsonc encima.
+
+common  | ~/.config/quickshell             | git@github.com:ElRoutel/quickshell-mac.git                 |
+common  | ~/wallpaperengine-wayland-bridge | git@github.com:ElRoutel/wallpaperengine-wayland-bridge.git | ./install.sh
+common  | ~/gradfetch                      | https://github.com/ElRoutel/gradfetch.git                  | ./install.sh
+common  | ~/AirWave-Hypr                   | git@github.com:ElRoutel/AirWave-Hypr.git                   |
+common  | ~/.oh-my-zsh                      | https://github.com/ohmyzsh/ohmyzsh.git                     |
+common  | ~/.oh-my-zsh/custom/themes/powerlevel10k | https://github.com/romkatv/powerlevel10k.git       |
+common  | ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions | https://github.com/zsh-users/zsh-autosuggestions.git |
+common  | ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting | https://github.com/zsh-users/zsh-syntax-highlighting.git |
+common  | ~/.oh-my-zsh/custom/plugins/zsh-history-substring-search | https://github.com/zsh-users/zsh-history-substring-search.git |
+
+desktop | ~/Projects/ahora-suena           | https://github.com/ElRoutel/now-playing-tv.git             |
+desktop | ~/Projects/qobuz-dj              | https://github.com/ElRoutel/qobuz-dj.git                   |
+desktop | ~/Wayland-Custom-Resolution-WCR  | https://github.com/ElRoutel/Wayland-Custom-Resolution-WCR.git |

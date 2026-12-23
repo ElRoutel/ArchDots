@@ -1,0 +1,19 @@
+{
+    "output": {
+        "blocklist": [],
+        "ducker#0": {
+            "attack": 10.0,
+            "bypass": false,
+            "detect": "RMS",
+            "knee": -6.0,
+            "ratio": 4.0,
+            "reduction": -20.0,
+            "release": 600.0,
+            "sidechain-node-name": "WEBRTC VoiceEngine",
+            "threshold": -30.0
+        },
+        "plugins_order": [
+            "ducker#0"
+        ]
+    }
+}

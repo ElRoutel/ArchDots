@@ -1,0 +1,32 @@
+# Servicios para TODAS las máquinas.  Formato:  <system|user>  <unidad>
+# install.sh --check muestra cuáles faltan; --services los habilita.
+# Si la unidad no existe (paquete sin instalar) se avisa y se salta.
+
+# ── Sistema ──────────────────────────────────────────────────────
+system NetworkManager.service
+system bluetooth.service
+system systemd-timesyncd.service
+system avahi-daemon.service
+system cups.socket
+system ufw.service
+system sddm.service
+system tailscaled.service       # llegar al desktop/casa desde fuera
+
+system libvirtd.socket
+system ananicy-cpp.service
+system preload.service
+system atd.service
+system auditd.service
+system fstrim.timer
+system reflector.timer
+system pamac-cleancache.timer
+system ratbagd.service
+
+# ── Usuario ──────────────────────────────────────────────────────
+user pipewire.socket
+user pipewire-pulse.socket
+user wireplumber.service
+user swaync.service
+user mpd.service
+user mpd-mpris.service
+user webcam-watch.service       # registro de quién abre la cámara

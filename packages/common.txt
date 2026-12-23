@@ -1,0 +1,96 @@
+# Paquetes para TODAS las máquinas (desktop y laptop).
+# Formato: un paquete por línea; '#' es comentario. Repo oficial, chaotic-aur,
+# blackarch y AUR se mezclan: install.sh decide con qué instalar cada uno.
+# Microcódigo (intel/amd-ucode) y drivers de GPU NO van aquí: install.sh los
+# elige según el hardware detectado.
+
+# ── Base / sistema ───────────────────────────────────────────────
+base base-devel linux linux-headers linux-zen linux-zen-headers linux-firmware
+efibootmgr dosfstools exfatprogs ntfs-3g zram-generator
+man-db nano vim neovim git git-filter-repo github-cli stow rsync
+pacman-contrib reflector plocate smartmontools hdparm fwupd usbutils
+ananicy-cpp preload at audit fio sysbench stress s-tui turbostat msr-tools
+plymouth plymouth-theme-arch-logo plymouth-theme-monoarch
+flatpak flatseal packagekit gnome-software pamac-aur
+7zip zip unzip unrar wimlib aria2 wget curl-impersonate jq gum parallel
+duf ncdu tree bat eza fd lsd yazi ranger zoxide direnv tmux htop btop fastfetch
+arch-audit debtap dpkg libva-utils
+inotify-tools debuginfod gdb hexedit rlwrap tty-clock figlet cowsay fortune-mod lolcat
+pokemon-colorscripts-git
+
+# ── Shell ────────────────────────────────────────────────────────
+zsh zsh-completions zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search
+oh-my-zsh-git zsh-theme-powerlevel10k-git starship
+
+# ── Escritorio Hyprland ──────────────────────────────────────────
+hyprland hyprlang hyprutils hyprcursor hypridle hyprlock hyprpaper hyprpicker hyprpm
+hyprshade hyprshot hyprsunset hyprnotify hyprland-scratchpad-git
+xdg-desktop-portal-hyprland xdg-utils uwsm
+waybar swaync rofi wofi wofi-emoji wlogout quickshell aylurs-gtk-shell
+libastal-gjs-git libastal-meta libastal-notifd-git dart-sass
+nwg-look nwg-displays nwg-dock-hyprland nwg-drawer
+kitty foot ulauncher cliphist wl-clip-persist grim slurp grimblast-git satty swappy
+awww mpvpaper waypaper-git linux-wallpaperengine-git swaylock-effects-git
+brightnessctl pamixer playerctl wlr-randr ydotool libnotify batify
+polkit-gnome polkit-kde-agent network-manager-applet networkmanager-dmenu-git blueman
+sddm qt5-graphicaleffects qt5-quickcontrols qt5-quickcontrols2 qt6-virtualkeyboard
+qt5-wayland qt6-wayland qt5ct qt6ct kvantum kvantum-qt5 lxappearance gtk2 gradience
+startup-notification kde-cli-tools kinfocenter udiskie gvfs gvfs-mtp
+xorg-server xorg-xinit xorg-xhost xorg-server-xvfb xclip
+python-pywal python-pywalfox kwybars-bin waylyrics-git sptlrx-bin
+cava cli-visualizer glava display3d
+
+# ── Temas, iconos, fuentes ───────────────────────────────────────
+capitaine-cursors papirus-icon-theme tela-circle-icon-theme-purple nordzy-icon-theme-git
+zafiro-icon-theme-git whitesur-gtk-theme whitesur-icon-theme catppuccin-gtk-theme-mocha
+apple-fonts ttf-segoe-ui-variable ttf-vista-fonts ttf-ms-fonts ttf-dejavu ttf-hack-nerd
+ttf-jetbrains-mono-nerd ttf-meslo-nerd-font-powerlevel10k ttf-montserrat noto-fonts-emoji
+otf-font-awesome woff2-font-awesome
+
+# ── Audio (base) ─────────────────────────────────────────────────
+pipewire pipewire-alsa pipewire-audio pipewire-pulse pipewire-zeroconf wireplumber
+alsa-utils pavucontrol helvum easyeffects lsp-plugins calf mda.lv2 zam-plugins-lv2
+mpd mpd-mpris ncmpcpp rmpc kew musikcube termusic rhythmbox tauon-music-box
+mpv vlc spotify qbz-bin pear-desktop-bin friture
+gst-libav gst-plugin-pipewire gst-plugins-bad ffmpegthumbnailer ffmpegthumbs
+
+# ── Red / VPN ────────────────────────────────────────────────────
+networkmanager iwd wireless_tools bluez bluez-utils openbsd-netcat openvpn
+tailscale cloudflared wol whois sshpass proton-vpn-cli proton-vpn-gtk-app
+ufw tor tor-browser-bin mullvad-browser-bin ookla-speedtest-bin localsend-bin avahi
+
+# ── Navegadores / apps ───────────────────────────────────────────
+firefox chromium google-chrome brave-bin brave-nightly-bin brave-origin-nightly-bin
+discord bitwarden-bin claude-code claude-desktop-bin gemini-cli openai-codex opencode
+code cursor-bin google-antigravity-bin warp-terminal-autoup-bin termius-deb
+libreoffice-fresh onlyoffice-bin typora retext marker pandoc-bin cherrytree
+zathura zathura-pdf-mupdf vimiv imagemagick shotcut obs-studio gpu-screen-recorder
+qbittorrent yt-dlp scrcpy android-tools android-udev ifuse usbmuxd guvcview
+kdeconnect dolphin ark seahorse calcurse khal remind pychess
+cups hplip electrum ventoy-bin archiso cdrtools geoclue qt5-imageformats
+
+# ── Desarrollo ───────────────────────────────────────────────────
+cmake go rust nodejs npm php python-pip python-pipx pyenv mingw-w64-gcc
+jdk8-openjdk jre17-openjdk glib2-devel vulkan-headers sfml lazygit
+docker docker-compose mariadb postgresql valkey nginx caddy mongosh-bin mycli
+python-aubio python-ffmpeg-python python-moviepy python-numpy python-pillow
+python-pyfiglet python-sympy aubio
+texlive-basic texlive-latexextra texlive-fontsrecommended texlive-langspanish texlive-langenglish
+
+# ── Virtualización ───────────────────────────────────────────────
+qemu-full virt-manager virt-viewer bridge-utils dnsmasq spice-vdagent
+wine wine-gecko wine-mono winetricks
+
+# ── Seguridad / pentesting ───────────────────────────────────────
+nmap metasploit exploitdb burpsuite caido-cli caido-desktop impacket crackmapexec
+responder mitm6 enum4linux dirsearch ffuf arjun 0d1n wpscan hashcat seclists wordlists
+netdiscover hostapd ghidra maltego sliver vt-cli fail2ban age minisign encfs aespipe
+
+# ── No se migran a propósito ─────────────────────────────────────
+# hyde-cli-git        restos de HyDE (ya lo quitaste)
+# ollama-bin          duplicado de ollama-cuda13-bin (desktop)
+# python-pyamdgpuinfo no hay GPU AMD
+# paru yay-bin        los instala install.sh (bootstrap)
+# chaotic-* blackarch-*  los configura install.sh (--repos)
+# xf86-video-* vulkan-* intel-media-driver libva-intel-driver *-ucode
+#                     los elige install.sh según la GPU/CPU detectada

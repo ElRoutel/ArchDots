@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Registra cada apertura de /dev/video* y qué proceso la hizo.
+# Log: ~/.local/state/webcam-watch/webcam.log
+LOGDIR="$HOME/.local/state/webcam-watch"
+LOG="$LOGDIR/webcam.log"
+mkdir -p "$LOGDIR"
+
+log() { printf '%s %s\n' "$(date '+%F %T.%3N')" "$*" >> "$LOG"; }
+
+who_has() {
+  local found=0 fd t pid
+  while read -r fd; do
+    t=$(readlink "$fd" 2>/dev/null) || continue
+    pid=${fd#/proc/}; pid=${pid%%/*}
+    [[ $pid == "$$" ]] && continue
+    comm=$(cat /proc/$pid/comm 2>/dev/null)
+    cmd=$(tr '\0' ' ' < /proc/$pid/cmdline 2>/dev/null | cut -c1-200)
+    ppid=$(awk '/^PPid:/{print $2}' /proc/$pid/status 2>/dev/null)
+    pcomm=$(cat /proc/$ppid/comm 2>/dev/null)
+    log "   -> $t pid=$pid comm=$comm parent=$ppid($pcomm) cmd=$cmd"
+    found=1
+  done < <(find /proc/[0-9]*/fd -maxdepth 1 -lname '/dev/video*' 2>/dev/null)
+  return $((!found))
+}
+
+log "=== webcam-watch iniciado (pid $$) ==="
+inotifywait -m -q -e open -e close_write -e close_nowrite --format '%e %w' /dev/video* 2>>"$LOG" |
+while read -r ev dev; do
+  case $ev in
+    OPEN*)
+      log "OPEN  $dev"
+      if ! who_has; then
+        # No visible (proceso root o ya cerró): registrar sospechosos y procesos recientes
+        log "   -> proceso no visible (root o apertura muy breve). Contexto:"
+        ps -eo pid,user,lstart,comm,args --sort=-start_time 2>/dev/null | grep -v -E ' (ps|head|cut|sed|grep|find|readlink|cat|tr|awk) ' | head -8 | cut -c1-180 | sed 's/^/      /' >> "$LOG"
+        ps -eo pid,user,comm,args 2>/dev/null | grep -i -E 'howdy|compare\.py|sudo|polkit|hyprlock|pkexec|sddm-helper' \
+          | grep -v grep | cut -c1-180 | sed 's/^/      [auth] /' >> "$LOG"
+      fi
+      ;;
+    CLOSE*) log "CLOSE $dev" ;;
+  esac
+done

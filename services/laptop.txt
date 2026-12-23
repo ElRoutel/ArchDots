@@ -1,0 +1,8 @@
+# Servicios SOLO de la laptop. laptop-setup.sh añade los que dependen del
+# hardware exacto (thermald en Intel, throttled, fprintd...).
+
+system tlp.service
+system NetworkManager-dispatcher.service   # tlp-rdw: apaga Wi-Fi/BT según cable/dock
+system fwupd-refresh.timer                 # avisos de BIOS/firmware de Lenovo
+system bolt.service
+system docker.socket            # docker arranca al usarlo, no al prender (ahorra batería)

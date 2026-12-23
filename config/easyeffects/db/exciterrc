@@ -1,0 +1,7 @@
+[soe][Exciter#0]
+amount=1.5
+blend=10
+ceil=10000
+ceilActive=true
+harmonics=2
+scope=2000

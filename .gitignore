@@ -3,3 +3,12 @@
 *.bak-*
 *.bak.*
 *.pre260
+
+# Estado que escriben las apps dentro de carpetas enlazadas
+config/ulauncher/ext_preferences/
+config/nvim/.git/
+# Perfil de la máquina (lo escribe install.sh, distinto en cada equipo)
+config/archdots/
+
+# Scripts con datos personales (topics, IDs): se quedan solo en la máquina
+local/bin/wa-watch
